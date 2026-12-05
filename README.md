@@ -114,6 +114,7 @@ Skills work with 30+ AI coding agents:
 | [Claude Code](https://claude.com/product/claude-code) | `.claude/skills/` |
 | [Cursor](https://cursor.sh) | `.cursor/skills/` |
 | [Codex](https://openai.com/codex) | `.codex/skills/` |
+| [Grok Build](https://grok.com/builders) | `.grok/skills/` |
 | [GitHub Copilot](https://github.com/features/copilot) | `.github/copilot/skills/` |
 | [Cline](https://cline.bot) | `.cline/skills/` |
 | [Windsurf](https://codeium.com/windsurf) | `.windsurf/skills/` |
@@ -121,6 +122,26 @@ Skills work with 30+ AI coding agents:
 | [Kilo](https://kilo.ai) | `.kilo/skills/` |
 
 And many more including: Amp, Antigravity, Augment, Droid, Goose, Kiro CLI, OpenCode, Roo, Trae, VSCode, and others.
+
+### Grok Build
+
+Grok Build uses the same `SKILL.md` file (YAML frontmatter plus markdown). `AGENTS.md` is a project-rules file, not a skill. A skill is a directory that contains `SKILL.md`.
+
+| Scope | Directory |
+|-------|-----------|
+| This project | `.grok/skills/<skill>/` |
+| Every project | `~/.grok/skills/<skill>/` |
+
+If `GROK_HOME` is set, the home directory above is `$GROK_HOME/skills/` instead of `~/.grok/skills/`. Grok also loads `skills/` under `.agents/`, `.claude/`, and `.cursor/` in the project and in the home directory. Extra directories can be listed under `[skills] paths` in `~/.grok/config.toml`. A project skill is skipped until the folder is trusted (`grok --trust` or an interactive grant). Home skills under `~/.grok/skills/` load without that grant. Confirm a skill was picked up with `grok inspect`.
+
+The `skills` CLI this README already uses installs Grok Build with `--agent grok`. `--all` means every agent, so name `grok` when you want only Grok Build:
+
+```bash
+npx skills add mohitmishra786/low-level-dev-skills --skill '*' --agent grok -y
+npx skills add mohitmishra786/low-level-dev-skills --skill '*' --agent grok --global -y
+```
+
+Directories are from the Grok Build user guide (Skills, and Project Rules for `AGENTS.md`). `--agent grok` is that CLI's agent id (`skillsDir` `.grok/skills`, global skills under `GROK_HOME` or `~/.grok`). It is not a flag from docs.x.ai.
 
 ## Usage Examples
 

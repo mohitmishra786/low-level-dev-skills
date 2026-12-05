@@ -322,7 +322,7 @@ const tagInstalls = [
 ];
 
 const agents = [
-  'Claude Code', 'Cursor', 'Codex', 'GitHub Copilot', 'Cline', 'Windsurf',
+  'Claude Code', 'Cursor', 'Codex', 'Grok Build', 'GitHub Copilot', 'Cline', 'Windsurf',
   'Gemini CLI', 'Kilo', 'Amp', 'Antigravity', 'Augment', 'Droid', 'Goose',
   'Kiro CLI', 'OpenCode', 'Roo', 'Trae', 'VSCode', 'and more...'
 ];
