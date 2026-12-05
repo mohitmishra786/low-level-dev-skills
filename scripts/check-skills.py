@@ -66,6 +66,20 @@ for md in sorted(skills_dir.rglob("*.md")):
                 report(md, f"line {lineno}: code block without language tag")
             in_block = not in_block
 
+readme = root / "README.md"
+readme_text = readme.read_text(encoding="utf-8")
+for needle in ("Grok Build", ".grok/skills/", "~/.grok/skills/", "--agent grok"):
+    if needle not in readme_text:
+        report(readme, f"install docs missing {needle!r}")
+
+site_js = root / "website" / "script.js"
+if "Grok Build" not in site_js.read_text(encoding="utf-8"):
+    report(site_js, "supported agents list is missing Grok Build")
+
+site_html = root / "website" / "index.html"
+if "Grok Build" not in site_html.read_text(encoding="utf-8"):
+    report(site_html, "usage section is missing Grok Build")
+
 for p in problems:
     print(p)
 count = len(list(skills_dir.glob("*/*/SKILL.md")))
