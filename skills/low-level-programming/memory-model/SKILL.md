@@ -47,9 +47,10 @@ Weaker ordering  = fewer barriers = faster, but needs careful analysis
 
 ```cpp
 #include <atomic>
+#include <cassert>
 #include <thread>
 
-std::atomic<int> counter{0};
+int data = 0; // plain int: published by the release/acquire pair on `ready` below
 std::atomic<bool> ready{false};
 
 // Producer thread
@@ -60,7 +61,9 @@ void producer() {
 
 // Consumer thread
 void consumer() {
-    while (!ready.load(std::memory_order_acquire));  // (3) wait
+    while (!ready.load(std::memory_order_acquire)) {  // (3) wait
+        std::this_thread::yield();
+    }
     assert(data == 42);                              // (4) guaranteed to see (1)
 }
 ```
